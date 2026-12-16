@@ -1,0 +1,488 @@
+/* Light hand-made section layouts — distinct structure per section */
+
+/* 1. HERO */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 3.75rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  }
+}
+
+.hero-greeting {
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 0.6vw + 0.95rem, 1.3rem);
+  font-weight: 700;
+  color: var(--pink-text);
+  margin-bottom: var(--space-2);
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 3.5vw + 0.5rem, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: var(--space-6);
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Yellow marker-style underline under "Varshitha" */
+.hero-title__marker {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.hero-title__marker::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 0.04em;
+  height: 0.34em;
+  background-color: var(--yellow);
+  border-radius: 6px;
+  z-index: -1;
+  transform: rotate(-0.6deg);
+}
+
+.hero-subheadline {
+  font-size: clamp(1.125rem, 0.8vw + 0.95rem, 1.35rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 52ch;
+  margin-bottom: var(--space-3);
+}
+
+.hero-supporting {
+  color: var(--ink-soft);
+  margin-bottom: var(--space-6);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* 2. ABOUT ME (Yellow band) */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 820px) {
+  .about-layout {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+.about-story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .about-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .about-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.about-fact__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pink-text);
+  margin-bottom: 4px;
+}
+
+.about-fact__value {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.about-notes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .about-notes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.about-note {
+  border-left: 3px solid var(--ink);
+  padding-left: var(--space-4);
+}
+
+.about-note__label {
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: var(--space-2);
+}
+
+/* 3. WHAT I CAN DO (Cream band — grouped ruled columns, no bento cards) */
+.skills-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+@media (min-width: 680px) {
+  .skills-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1060px) {
+  .skills-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.skill-group__heading {
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: var(--space-4);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.skill-item {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-item__name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.skill-item__meaning {
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* 4. THINGS I'VE MADE (Yellow band) */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.project-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.project-simple-words {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--ink);
+  background-color: var(--bg);
+  margin-bottom: var(--space-4);
+}
+
+.project-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pink-text);
+  margin-bottom: 4px;
+}
+
+.project-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .project-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project-built-with {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.project-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.project-extra-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: var(--space-4);
+  list-style: disc;
+  color: var(--ink-soft);
+}
+
+.practice-row {
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+  border-top: 2px solid var(--ink);
+}
+
+.practice-row__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .practice-row__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.practice-item {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--ink);
+  background-color: var(--card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* 5. WHERE I'VE WORKED (Cream band — simple vertical list, not card grid) */
+.work-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.work-entry {
+  border-left: 3px solid var(--ink);
+  padding-left: clamp(1rem, 3vw, 2rem);
+}
+
+.work-entry--current {
+  border-left-color: var(--pink);
+  border-left-width: 4px;
+}
+
+.work-entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.work-entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--ink-soft);
+  margin-bottom: var(--space-3);
+}
+
+.work-entry__bullets {
+  margin-top: var(--space-3);
+  padding-left: var(--space-4);
+  list-style: disc;
+  color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 6. PROUD MOMENTS (Pink band #FFE3EF — 4 large plain statements) */
+.moments-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 720px) {
+  .moments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.moment-block {
+  border-top: 2px solid var(--ink);
+  padding-top: var(--space-4);
+}
+
+.moment-block__title {
+  font-size: clamp(1.375rem, 1.5vw + 1rem, 1.85rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: var(--space-2);
+}
+
+.moments-extra-note {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1.5px solid var(--ink);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 7. SCHOOL (Cream band) */
+.school-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-block: var(--space-4);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+@media (min-width: 768px) {
+  .school-block {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.school-cgpa-stamp {
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-card);
+  border: 2px solid var(--ink);
+  background-color: var(--yellow);
+  box-shadow: var(--shadow-offset);
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.school-cgpa-stamp__score {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* 8. LANGUAGES AND THINGS I LOVE (Yellow band) */
+.lang-int-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 820px) {
+  .lang-int-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.lang-list {
+  margin-top: var(--space-4);
+  border-top: 2px solid var(--ink);
+}
+
+.lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--ink);
+}
+
+.interests-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* 9. SAY HELLO (Cream band containing a big yellow block) */
+.say-hello-box {
+  background-color: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-card);
+  padding: clamp(2rem, 5vw, 3.75rem);
+  box-shadow: var(--shadow-offset);
+}
+
+.say-hello-box__title {
+  max-width: 18ch;
+  margin-bottom: var(--space-4);
+}
+
+.say-hello-box__copy {
+  color: var(--ink);
+  margin-bottom: var(--space-8);
+}
+
+.say-hello-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

@@ -1,0 +1,63 @@
+:root {
+  /* Light editorial palette */
+  --bg: #FFFBF2;
+  --bg-alt: #FFF1C9;
+  --bg-pink: #FFE3EF;
+  --card: #FFFFFF;
+  --ink: #1B1B24;
+  --ink-soft: #5C5A66;
+  --border: #E8E1D3;
+  --yellow: #FFD93D;
+  --pink: #FF4E9E;
+  --pink-text: #C81E6E;
+
+  /* Derived surface & shadow tokens */
+  --bg-translucent: rgba(255, 251, 242, 0.9);
+  --bg-overlay: rgba(255, 251, 242, 0.98);
+  --shadow-offset: 4px 4px 0 var(--ink);
+  --shadow-offset-sm: 3px 3px 0 var(--ink);
+  --shadow-offset-hover: 6px 6px 0 var(--ink);
+
+  /* Typography */
+  --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Fluid type scale */
+  --fs-display: clamp(2.15rem, 4.6vw + 0.5rem, 4.1rem);
+  --fs-h1: clamp(2rem, 3.5vw + 0.8rem, 3.25rem);
+  --fs-h2: clamp(1.5rem, 2vw + 0.85rem, 2.25rem);
+  --fs-h3: clamp(1.1875rem, 1vw + 0.9rem, 1.4rem);
+  --fs-body: clamp(1rem, 0.2vw + 0.95rem, 1.125rem);
+  --fs-small: 0.9375rem;
+  --fs-mono: 0.75rem;
+
+  /* Spacing (8px base grid) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --section-py: clamp(4.25rem, 8vw, 7rem);
+  --container-max: 1160px;
+  --container-px: clamp(1.25rem, 4vw, 2.75rem);
+  --nav-height: 4.75rem;
+
+  /* Shape */
+  --radius-card: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-med: 260ms;
+  --dur-reveal: 520ms;
+
+  color-scheme: light;
+}
